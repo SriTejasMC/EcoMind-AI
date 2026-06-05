@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoMind AI — Dashboard</title>
+  <meta name="description" content="View your personalized EcoMind AI sustainability dashboard, carbon footprint, and recent activities."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body style="display:flex;min-height:100vh;background:var(--dark-900);">
+
+<!-- ═══════════════════════════════════════════════════════ SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- ═══════════════════════════════════════════════════════ SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <!-- Logo -->
+  <div style="padding:1.5rem 1.25rem 1rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;font-size:1.25rem;">🌿 EcoMind AI</a>
+    <div style="font-size:0.7rem;color:#4b5563;margin-top:0.3rem;letter-spacing:0.08em;">SUSTAINABILITY PLATFORM</div>
+  </div>
+
+  <!-- User Profile -->
+  <div style="padding:1.25rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <div style="display:flex;align-items:center;gap:0.875rem;">
+      <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:1rem;flex-shrink:0;">AJ</div>
+      <div style="overflow:hidden;">
+        <div style="font-weight:600;font-size:0.9rem;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Alex Johnson</div>
+        <div style="font-size:0.75rem;color:#4b5563;">Eco Champion 🏆</div>
+      </div>
+    </div>
+    <!-- Eco Score bar -->
+    <div style="margin-top:1rem;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+        <span style="font-size:0.7rem;color:#6b7280;">Eco Score</span>
+        <span style="font-size:0.7rem;font-weight:700;color:#4ade80;">87/100</span>
+      </div>
+      <div class="progress-bar-track" style="height:4px;">
+        <div class="progress-bar-fill" style="width:87%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav style="flex:1;padding:0.75rem 0;">
+    <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#374151;padding:0 1.25rem;margin-bottom:0.5rem;">Main</div>
+    <a href="dashboard.html" class="sidebar-item active" id="nav-dashboard">
+      <span class="sidebar-item-icon">📊</span> Dashboard
+    </a>
+    <a href="chat.html" class="sidebar-item" id="nav-chat">
+      <span class="sidebar-item-icon">💬</span> AI Chat
+    </a>
+    <a href="analytics.html" class="sidebar-item" id="nav-analytics">
+      <span class="sidebar-item-icon">📈</span> Analytics
+    </a>
+    <a href="#" class="sidebar-item">
+      <span class="sidebar-item-icon">🌍</span> Offset Market
+    </a>
+
+    <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#374151;padding:0 1.25rem;margin:1rem 0 0.5rem;">Account</div>
+    <a href="settings.html" class="sidebar-item" id="nav-settings">
+      <span class="sidebar-item-icon">⚙️</span> Settings
+    </a>
+    <a href="#" class="sidebar-item">
+      <span class="sidebar-item-icon">🔔</span> Notifications
+      <div style="margin-left:auto;background:#ef4444;color:white;font-size:0.65rem;font-weight:700;padding:0.15rem 0.45rem;border-radius:50px;">3</div>
+    </a>
+    <a href="index.html" class="sidebar-item" style="color:#ef4444;">
+      <span class="sidebar-item-icon">🚪</span> Sign Out
+    </a>
+  </nav>
+
+  <!-- Planet tip -->
+  <div style="margin:0.75rem;padding:1rem;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.15);border-radius:1rem;">
+    <div style="font-size:0.75rem;font-weight:600;color:#4ade80;margin-bottom:0.4rem;">💡 Daily Eco Tip</div>
+    <div style="font-size:0.75rem;color:#6b7280;line-height:1.5;">Switching to a plant-based meal twice a week reduces your food carbon footprint by up to 30%.</div>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════════════ MAIN CONTENT -->
+<main class="main-with-sidebar" style="flex:1;padding:0;">
+
+  <!-- Top Bar -->
+  <div style="background:rgba(15,26,18,0.8);border-bottom:1px solid rgba(34,197,94,0.1);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()" id="menuBtn">☰</button>
+      <div>
+        <h1 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:700;">Good Morning, Alex 👋</h1>
+        <div style="font-size:0.75rem;color:#6b7280;">Thursday, June 5, 2025 · Your streak: 🔥 14 days</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <div style="position:relative;cursor:pointer;">
+        <span style="font-size:1.25rem;">🔔</span>
+        <div class="notif-dot"></div>
+      </div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.9rem;cursor:pointer;">AJ</div>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div style="padding:2rem;max-width:1200px;">
+
+    <!-- KPI Cards Row -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:2rem;" id="kpi-grid">
+
+      <div class="glass-card" style="border-radius:1.25rem;padding:1.5rem;border-color:rgba(34,197,94,0.2);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <div style="font-size:1.5rem;">🌿</div>
+          <span class="tag" style="background:rgba(34,197,94,0.1);color:#4ade80;font-size:0.7rem;">+5.2%</span>
+        </div>
+        <div style="font-size:2rem;font-weight:800;color:#4ade80;font-family:'Outfit',sans-serif;">87</div>
+        <div style="color:#6b7280;font-size:0.8rem;margin-top:0.25rem;">Eco Score</div>
+        <div class="progress-bar-track" style="margin-top:0.75rem;">
+          <div class="progress-bar-fill" style="width:87%;"></div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="border-radius:1.25rem;padding:1.5rem;border-color:rgba(59,130,246,0.2);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <div style="font-size:1.5rem;">🌫️</div>
+          <span class="tag" style="background:rgba(34,197,94,0.1);color:#4ade80;font-size:0.7rem;">-28%</span>
+        </div>
+        <div style="font-size:2rem;font-weight:800;color:#60a5fa;font-family:'Outfit',sans-serif;">2.1t</div>
+        <div style="color:#6b7280;font-size:0.8rem;margin-top:0.25rem;">CO₂ This Year</div>
+        <div class="progress-bar-track" style="margin-top:0.75rem;">
+          <div class="progress-bar-fill" style="width:42%;background:linear-gradient(90deg,#2563eb,#60a5fa);"></div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="border-radius:1.25rem;padding:1.5rem;border-color:rgba(20,184,166,0.2);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <div style="font-size:1.5rem;">⚡</div>
+          <span class="tag" style="background:rgba(34,197,94,0.1);color:#4ade80;font-size:0.7rem;">-15%</span>
+        </div>
+        <div style="font-size:2rem;font-weight:800;color:#2dd4bf;font-family:'Outfit',sans-serif;">284</div>
+        <div style="color:#6b7280;font-size:0.8rem;margin-top:0.25rem;">kWh This Month</div>
+        <div class="progress-bar-track" style="margin-top:0.75rem;">
+          <div class="progress-bar-fill" style="width:55%;background:linear-gradient(90deg,#0d9488,#2dd4bf);"></div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="border-radius:1.25rem;padding:1.5rem;border-color:rgba(251,191,36,0.2);">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <div style="font-size:1.5rem;">🌳</div>
+          <span class="tag" style="background:rgba(251,191,36,0.1);color:#fbbf24;font-size:0.7rem;">Active</span>
+        </div>
+        <div style="font-size:2rem;font-weight:800;color:#fbbf24;font-family:'Outfit',sans-serif;">47</div>
+        <div style="color:#6b7280;font-size:0.8rem;margin-top:0.25rem;">Trees Planted</div>
+        <div class="progress-bar-track" style="margin-top:0.75rem;">
+          <div class="progress-bar-fill" style="width:78%;background:linear-gradient(90deg,#d97706,#fbbf24);"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Main Grid: Chart + Eco Score + Activities -->
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:1.5rem;margin-bottom:1.5rem;">
+
+      <!-- Carbon Trend Chart -->
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
+          <div>
+            <h3 style="font-weight:700;font-size:1rem;">Carbon Footprint Trend</h3>
+            <div style="color:#6b7280;font-size:0.8rem;margin-top:0.25rem;">Monthly CO₂ emissions (kg)</div>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button class="btn-outline" style="padding:0.35rem 0.875rem;font-size:0.75rem;" id="chart-6m" onclick="switchChartPeriod('6m')">6M</button>
+            <button style="padding:0.35rem 0.875rem;font-size:0.75rem;border-radius:0.5rem;border:none;background:rgba(34,197,94,0.15);color:#4ade80;cursor:pointer;font-weight:600;" id="chart-1y" onclick="switchChartPeriod('1y')">1Y</button>
+          </div>
+        </div>
+        <canvas id="carbonChart" style="max-height:220px;"></canvas>
+      </div>
+
+      <!-- Eco Score Ring -->
+      <div class="chart-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+        <div style="font-weight:700;font-size:0.95rem;margin-bottom:1.5rem;">Your Eco Score</div>
+        <div class="score-ring">
+          <div class="score-value">87</div>
+        </div>
+        <div style="margin-top:1.5rem;font-size:0.8rem;color:#6b7280;">Top 12% of users</div>
+        <div style="margin-top:0.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
+          <span style="background:rgba(34,197,94,0.1);color:#4ade80;font-size:0.7rem;font-weight:600;padding:0.25rem 0.6rem;border-radius:50px;">🏆 Eco Champion</span>
+          <span style="background:rgba(59,130,246,0.1);color:#60a5fa;font-size:0.7rem;font-weight:600;padding:0.25rem 0.6rem;border-radius:50px;">⚡ Energy Saver</span>
+        </div>
+        <div style="margin-top:1.5rem;width:100%;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:0.4rem;">
+            <span style="font-size:0.75rem;color:#6b7280;">To next level</span>
+            <span style="font-size:0.75rem;color:#4ade80;">87/100</span>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:87%;"></div></div>
+        </div>
+        <button class="btn-primary" style="margin-top:1.25rem;width:100%;padding:0.6rem;font-size:0.85rem;" onclick="location.href='analytics.html'">
+          <span>View Full Report →</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Bottom Grid: Activities + Quick Actions + Mini Chat -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+      <!-- Recent Activities -->
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+          <h3 style="font-weight:700;font-size:1rem;">Recent Activities</h3>
+          <span style="font-size:0.8rem;color:#4ade80;cursor:pointer;">See all →</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-dot" style="background:#4ade80;"></div>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem;font-weight:500;">Used public transport 🚌</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Saved 2.4 kg CO₂</div>
+          </div>
+          <div style="font-size:0.75rem;color:#4b5563;">2h ago</div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-dot" style="background:#60a5fa;"></div>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem;font-weight:500;">Solar panel generation ⚡</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Generated 4.2 kWh</div>
+          </div>
+          <div style="font-size:0.75rem;color:#4b5563;">5h ago</div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-dot" style="background:#2dd4bf;"></div>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem;font-weight:500;">Planted a tree 🌳</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Via EcoMind Offset Market</div>
+          </div>
+          <div style="font-size:0.75rem;color:#4b5563;">Yesterday</div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-dot" style="background:#fbbf24;"></div>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem;font-weight:500;">Meatless Monday 🥗</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Saved 3.1 kg CO₂</div>
+          </div>
+          <div style="font-size:0.75rem;color:#4b5563;">2 days ago</div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-dot" style="background:#c084fc;"></div>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem;font-weight:500;">Recycled waste ♻️</div>
+            <div style="font-size:0.75rem;color:#6b7280;">12.5 kg sorted correctly</div>
+          </div>
+          <div style="font-size:0.75rem;color:#4b5563;">3 days ago</div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-dot" style="background:#f87171;"></div>
+          <div style="flex:1;">
+            <div style="font-size:0.875rem;font-weight:500;">Flight offset purchased ✈️</div>
+            <div style="font-size:0.75rem;color:#6b7280;">Offset 450 kg CO₂</div>
+          </div>
+          <div style="font-size:0.75rem;color:#4b5563;">5 days ago</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions + Mini AI Chat -->
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <!-- Quick Actions -->
+        <div class="chart-card">
+          <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.25rem;">Quick Actions</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+            <button onclick="location.href='chat.html'" style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:0.875rem;padding:1rem;cursor:pointer;text-align:left;transition:all 0.2s;" onmouseover="this.style.background='rgba(34,197,94,0.15)'" onmouseout="this.style.background='rgba(34,197,94,0.1)'">
+              <div style="font-size:1.25rem;margin-bottom:0.5rem;">💬</div>
+              <div style="font-size:0.8rem;font-weight:600;color:#e5e7eb;">Ask AI</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">Get eco advice</div>
+            </button>
+            <button onclick="location.href='analytics.html'" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:0.875rem;padding:1rem;cursor:pointer;text-align:left;transition:all 0.2s;" onmouseover="this.style.background='rgba(59,130,246,0.15)'" onmouseout="this.style.background='rgba(59,130,246,0.1)'">
+              <div style="font-size:1.25rem;margin-bottom:0.5rem;">📊</div>
+              <div style="font-size:0.8rem;font-weight:600;color:#e5e7eb;">Analytics</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">View reports</div>
+            </button>
+            <button style="background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.2);border-radius:0.875rem;padding:1rem;cursor:pointer;text-align:left;transition:all 0.2s;" onmouseover="this.style.background='rgba(20,184,166,0.15)'" onmouseout="this.style.background='rgba(20,184,166,0.1)'">
+              <div style="font-size:1.25rem;margin-bottom:0.5rem;">🌳</div>
+              <div style="font-size:0.8rem;font-weight:600;color:#e5e7eb;">Plant Tree</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">Offset carbon</div>
+            </button>
+            <button onclick="location.href='settings.html'" style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);border-radius:0.875rem;padding:1rem;cursor:pointer;text-align:left;transition:all 0.2s;" onmouseover="this.style.background='rgba(251,191,36,0.15)'" onmouseout="this.style.background='rgba(251,191,36,0.1)'">
+              <div style="font-size:1.25rem;margin-bottom:0.5rem;">⚙️</div>
+              <div style="font-size:0.8rem;font-weight:600;color:#e5e7eb;">Settings</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">Profile & prefs</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- AI Suggestion -->
+        <div style="background:linear-gradient(135deg,rgba(22,163,74,0.12),rgba(37,99,235,0.1));border:1px solid rgba(34,197,94,0.2);border-radius:1.25rem;padding:1.5rem;">
+          <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:1rem;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;">🤖</div>
+            <div>
+              <div style="font-size:0.85rem;font-weight:700;">EcoMind AI Insight</div>
+              <div style="font-size:0.7rem;color:#6b7280;">Personalized for you</div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:#d1d5db;line-height:1.6;margin-bottom:1rem;">
+            Based on your patterns, switching your morning commute from car to cycling twice per week could save <strong style="color:#4ade80;">156 kg CO₂</strong> and <strong style="color:#60a5fa;">$240</strong> annually.
+          </p>
+          <button class="btn-primary" onclick="location.href='chat.html'" style="width:100%;padding:0.6rem;font-size:0.85rem;">
+            <span>💬 Chat About This →</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+// Socket.io Integration
+const socket = io('http://localhost:5000', {
+  auth: { token: localStorage.getItem('token') || 'demo-token' }
+});
+
+socket.on('score_updated', (data) => {
+  document.getElementById('ecoScoreValue').innerText = data.score;
+  showToast('Score updated in real-time!');
+});
+
+function toggleSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('sidebarOverlay');
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+
+// Carbon trend chart
+const ctx = document.getElementById('carbonChart').getContext('2d');
+const data6m = [320, 295, 310, 278, 245, 230];
+const data1y = [420, 395, 380, 365, 340, 320, 295, 310, 278, 245, 230, 218];
+const labels6m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const labels1y = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+
+let carbonChart = new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: labels1y,
+    datasets: [{
+      label: 'CO₂ (kg)',
+      data: data1y,
+      borderColor: '#22c55e',
+      backgroundColor: 'rgba(34,197,94,0.08)',
+      borderWidth: 2.5,
+      pointBackgroundColor: '#22c55e',
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      fill: true,
+      tension: 0.4,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: 'rgba(15,26,18,0.95)',
+        borderColor: 'rgba(34,197,94,0.3)',
+        borderWidth: 1,
+        titleColor: '#4ade80',
+        bodyColor: '#9ca3af',
+        callbacks: { label: ctx => ` ${ctx.parsed.y} kg CO₂` }
+      }
+    },
+    scales: {
+      x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#6b7280', font: { size: 11 } } },
+      y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#6b7280', font: { size: 11 } } }
+    }
+  }
+});
+
+function switchChartPeriod(period) {
+  if (period === '6m') {
+    carbonChart.data.labels = labels6m;
+    carbonChart.data.datasets[0].data = data6m;
+    document.getElementById('chart-6m').style.background = 'rgba(34,197,94,0.15)';
+    document.getElementById('chart-6m').style.color = '#4ade80';
+    document.getElementById('chart-1y').style.background = 'transparent';
+    document.getElementById('chart-1y').style.color = '#4ade80';
+  } else {
+    carbonChart.data.labels = labels1y;
+    carbonChart.data.datasets[0].data = data1y;
+    document.getElementById('chart-1y').style.background = 'rgba(34,197,94,0.15)';
+    document.getElementById('chart-1y').style.color = '#4ade80';
+    document.getElementById('chart-6m').style.background = 'transparent';
+    document.getElementById('chart-6m').style.color = '#4ade80';
+  }
+  carbonChart.update();
+}
+
+// Responsive grid
+function adjustGrid() {
+  const grid = document.getElementById('kpi-grid');
+  if (window.innerWidth < 900) {
+    grid.style.gridTemplateColumns = 'repeat(2,1fr)';
+  } else {
+    grid.style.gridTemplateColumns = 'repeat(4,1fr)';
+  }
+  if (window.innerWidth < 600) {
+    grid.style.gridTemplateColumns = 'repeat(1,1fr)';
+  }
+}
+window.addEventListener('resize', adjustGrid);
+adjustGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoMind AI — Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="display:flex;min-height:100vh;background:var(--dark-900);">
+
+<!-- SIDEBAR -->
+<aside class="sidebar open" id="sidebar">
+  <div style="padding:1.5rem 1.25rem 1rem;border-bottom:1px solid rgba(239,68,68,0.2);">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;font-size:1.25rem;">🌿 EcoMind AI</a>
+    <div style="font-size:0.7rem;color:#f87171;margin-top:0.3rem;font-weight:700;">ADMINISTRATION</div>
+  </div>
+  <nav style="flex:1;padding:0.75rem 0;">
+    <a href="dashboard.html" class="sidebar-item">← Back to App</a>
+    <div style="margin:1rem 1.25rem 0.5rem;font-size:0.7rem;color:#9ca3af;font-weight:700;">MANAGEMENT</div>
+    <a href="#" class="sidebar-item active">📈 System Stats</a>
+    <a href="#" class="sidebar-item">👥 Users</a>
+    <a href="#" class="sidebar-item">💬 AI Logs</a>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main style="flex:1;padding:2rem;">
+  
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+    <div>
+      <h1 style="font-family:'Outfit',sans-serif;font-size:1.75rem;font-weight:700;">Admin Dashboard 🛡️</h1>
+      <div style="color:#9ca3af;font-size:0.875rem;">System overview and user management</div>
+    </div>
+  </div>
+
+  <!-- STATS GRID -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;margin-bottom:2rem;" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(59,130,246,0.1);color:#60a5fa;">👥</div>
+      <div class="stat-label">Total Users</div>
+      <div class="stat-value" id="stat-users">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(34,197,94,0.1);color:#4ade80;">📊</div>
+      <div class="stat-label">Total Reports</div>
+      <div class="stat-value" id="stat-reports">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(168,85,247,0.1);color:#c084fc;">💬</div>
+      <div class="stat-label">Total Chats</div>
+      <div class="stat-value" id="stat-chats">--</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(239,68,68,0.1);color:#f87171;">⚡</div>
+      <div class="stat-label">Active (24h)</div>
+      <div class="stat-value" id="stat-active">--</div>
+    </div>
+  </div>
+
+  <!-- USERS TABLE -->
+  <div class="chart-card">
+    <h3 style="font-weight:700;font-size:1.1rem;margin-bottom:1.25rem;">User Management</h3>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.1);color:#9ca3af;font-size:0.8rem;text-transform:uppercase;">
+            <th style="padding:1rem 0;">Name</th>
+            <th style="padding:1rem 0;">Email</th>
+            <th style="padding:1rem 0;">Role</th>
+            <th style="padding:1rem 0;">Eco Score</th>
+            <th style="padding:1rem 0;">Joined</th>
+            <th style="padding:1rem 0;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="userTableBody">
+          <!-- Populated by JS -->
+          <tr><td colspan="6" style="padding:1rem 0;color:#6b7280;">Loading users...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Mock logic to show UI while backend connects
+  document.addEventListener('DOMContentLoaded', () => {
+    // Populate stats
+    document.getElementById('stat-users').innerText = '1,248';
+    document.getElementById('stat-reports').innerText = '4,892';
+    document.getElementById('stat-chats').innerText = '12.4k';
+    document.getElementById('stat-active').innerText = '412';
+
+    // Populate mock users
+    const tbody = document.getElementById('userTableBody');
+    const mockUsers = [
+      { name: 'Alex Johnson', email: 'alex@example.com', role: 'admin', score: 95, date: '2025-01-10' },
+      { name: 'Sarah Miller', email: 'sarah@example.com', role: 'user', score: 82, date: '2025-02-14' },
+      { name: 'David Chen', email: 'david@example.com', role: 'user', score: 68, date: '2025-03-01' }
+    ];
+
+    tbody.innerHTML = mockUsers.map(u => `
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
+        <td style="padding:1rem 0;font-weight:600;">${u.name}</td>
+        <td style="padding:1rem 0;color:#9ca3af;">${u.email}</td>
+        <td style="padding:1rem 0;">
+          <span style="background:${u.role === 'admin' ? 'rgba(239,68,68,0.1)' : 'rgba(34,197,94,0.1)'};
+                color:${u.role === 'admin' ? '#f87171' : '#4ade80'};
+                padding:0.25rem 0.5rem;border-radius:0.25rem;font-size:0.75rem;font-weight:700;">
+            ${u.role.toUpperCase()}
+          </span>
+        </td>
+        <td style="padding:1rem 0;font-weight:700;color:#4ade80;">${u.score}</td>
+        <td style="padding:1rem 0;color:#9ca3af;font-size:0.875rem;">${u.date}</td>
+        <td style="padding:1rem 0;">
+          <button style="background:rgba(239,68,68,0.1);color:#f87171;border:1px solid rgba(239,68,68,0.2);padding:0.3rem 0.6rem;border-radius:0.25rem;cursor:pointer;font-size:0.75rem;">Delete</button>
+        </td>
+      </tr>
+    `).join('');
+  });
+</script>
+
+</body>
+</html>

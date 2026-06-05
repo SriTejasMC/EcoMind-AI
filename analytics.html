@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoMind AI — Sustainability Analytics</title>
+  <meta name="description" content="Deep analytics on your carbon footprint, energy consumption, water usage, and waste management with interactive charts."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="display:flex;min-height:100vh;background:var(--dark-900);">
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div style="padding:1.5rem 1.25rem 1rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;font-size:1.25rem;">🌿 EcoMind AI</a>
+    <div style="font-size:0.7rem;color:#4b5563;margin-top:0.3rem;">SUSTAINABILITY PLATFORM</div>
+  </div>
+  <div style="padding:1.25rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <div style="display:flex;align-items:center;gap:0.875rem;">
+      <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;">AJ</div>
+      <div>
+        <div style="font-weight:600;font-size:0.9rem;color:#e5e7eb;">Alex Johnson</div>
+        <div style="font-size:0.75rem;color:#4b5563;">Eco Champion 🏆</div>
+      </div>
+    </div>
+  </div>
+  <nav style="flex:1;padding:0.75rem 0;">
+    <a href="dashboard.html" class="sidebar-item"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    <a href="chat.html" class="sidebar-item"><span class="sidebar-item-icon">💬</span> AI Chat</a>
+    <a href="analytics.html" class="sidebar-item active"><span class="sidebar-item-icon">📈</span> Analytics</a>
+    <a href="#" class="sidebar-item"><span class="sidebar-item-icon">🌍</span> Offset Market</a>
+    <a href="settings.html" class="sidebar-item"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-with-sidebar" style="flex:1;padding:0;">
+
+  <!-- Top Bar -->
+  <div style="background:rgba(15,26,18,0.8);border-bottom:1px solid rgba(34,197,94,0.1);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div>
+        <h1 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:700;">Sustainability Analytics 📈</h1>
+        <div style="font-size:0.75rem;color:#6b7280;">Comprehensive environmental impact data</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <!-- Period selector -->
+      <div style="display:flex;gap:0.25rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:0.75rem;padding:0.25rem;">
+        <button onclick="setPeriod('week')" id="btn-week" class="period-btn active-period">Week</button>
+        <button onclick="setPeriod('month')" id="btn-month" class="period-btn">Month</button>
+        <button onclick="setPeriod('year')" id="btn-year" class="period-btn">Year</button>
+      </div>
+      <button onclick="downloadPDF()" style="background:linear-gradient(135deg,#16a34a,#2563eb);border:none;border-radius:0.625rem;padding:0.5rem 1rem;color:white;cursor:pointer;font-size:0.8rem;font-weight:600;">⬇ Export PDF</button>
+    </div>
+  </div>
+
+  <div style="padding:2rem;max-width:1400px;">
+
+    <!-- Summary KPIs -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:2rem;" id="analyticsKPI">
+
+      <div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:1.25rem;padding:1.5rem;">
+        <div style="font-size:1.25rem;margin-bottom:0.75rem;">🌫️</div>
+        <div style="font-size:1.75rem;font-weight:800;color:#4ade80;font-family:'Outfit',sans-serif;">2.1t</div>
+        <div style="font-size:0.8rem;color:#6b7280;margin-top:0.25rem;">Total CO₂ (2025)</div>
+        <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+          <span style="color:#4ade80;font-size:0.75rem;font-weight:600;">↓ 28%</span>
+          <span style="color:#4b5563;font-size:0.7rem;">vs last year</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:1.25rem;padding:1.5rem;">
+        <div style="font-size:1.25rem;margin-bottom:0.75rem;">⚡</div>
+        <div style="font-size:1.75rem;font-weight:800;color:#60a5fa;font-family:'Outfit',sans-serif;">284</div>
+        <div style="font-size:0.8rem;color:#6b7280;margin-top:0.25rem;">kWh This Month</div>
+        <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+          <span style="color:#4ade80;font-size:0.75rem;font-weight:600;">↓ 15%</span>
+          <span style="color:#4b5563;font-size:0.7rem;">vs last month</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(20,184,166,0.08);border:1px solid rgba(20,184,166,0.2);border-radius:1.25rem;padding:1.5rem;">
+        <div style="font-size:1.25rem;margin-bottom:0.75rem;">🌊</div>
+        <div style="font-size:1.75rem;font-weight:800;color:#2dd4bf;font-family:'Outfit',sans-serif;">4,240L</div>
+        <div style="font-size:0.8rem;color:#6b7280;margin-top:0.25rem;">Water This Month</div>
+        <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+          <span style="color:#4ade80;font-size:0.75rem;font-weight:600;">↓ 22%</span>
+          <span style="color:#4b5563;font-size:0.7rem;">vs last month</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:1.25rem;padding:1.5rem;">
+        <div style="font-size:1.25rem;margin-bottom:0.75rem;">🗑️</div>
+        <div style="font-size:1.75rem;font-weight:800;color:#fbbf24;font-family:'Outfit',sans-serif;">18.4</div>
+        <div style="font-size:0.8rem;color:#6b7280;margin-top:0.25rem;">kg Waste / Week</div>
+        <div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem;">
+          <span style="color:#4ade80;font-size:0.75rem;font-weight:600;">↓ 33%</span>
+          <span style="color:#4b5563;font-size:0.7rem;">vs last week</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1: Carbon + Energy -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+
+      <!-- Carbon Footprint Chart -->
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+          <div>
+            <h3 style="font-weight:700;font-size:1rem;">🌫️ Carbon Footprint</h3>
+            <div style="color:#6b7280;font-size:0.75rem;margin-top:0.25rem;">Monthly CO₂ emissions vs target (kg)</div>
+          </div>
+          <div style="display:flex;gap:1rem;font-size:0.75rem;">
+            <span style="display:flex;align-items:center;gap:0.4rem;"><span style="width:10px;height:10px;border-radius:2px;background:#22c55e;display:inline-block;"></span>Actual</span>
+            <span style="display:flex;align-items:center;gap:0.4rem;"><span style="width:10px;height:10px;border-radius:2px;background:rgba(59,130,246,0.5);display:inline-block;"></span>Target</span>
+          </div>
+        </div>
+        <canvas id="carbonChart" style="max-height:240px;"></canvas>
+
+        <!-- Carbon breakdown -->
+        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.07);">
+          <div style="font-size:0.8rem;font-weight:600;color:#9ca3af;margin-bottom:0.875rem;">Emissions Breakdown</div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span style="font-size:0.8rem;color:#9ca3af;">🚗 Transportation</span>
+                <span style="font-size:0.8rem;color:#e5e7eb;font-weight:600;">860 kg (41%)</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:41%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span style="font-size:0.8rem;color:#9ca3af;">🏠 Home Energy</span>
+                <span style="font-size:0.8rem;color:#e5e7eb;font-weight:600;">630 kg (30%)</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:30%;background:linear-gradient(90deg,#2563eb,#60a5fa);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span style="font-size:0.8rem;color:#9ca3af;">🥩 Food & Diet</span>
+                <span style="font-size:0.8rem;color:#e5e7eb;font-weight:600;">420 kg (20%)</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:20%;background:linear-gradient(90deg,#d97706,#fbbf24);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span style="font-size:0.8rem;color:#9ca3af;">🛒 Consumption</span>
+                <span style="font-size:0.8rem;color:#e5e7eb;font-weight:600;">190 kg (9%)</span>
+              </div>
+              <div class="progress-bar-track"><div class="progress-bar-fill" style="width:9%;background:linear-gradient(90deg,#7c3aed,#c084fc);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Energy Consumption Chart -->
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+          <div>
+            <h3 style="font-weight:700;font-size:1rem;">⚡ Energy Consumption</h3>
+            <div style="color:#6b7280;font-size:0.75rem;margin-top:0.25rem;">kWh consumption vs solar generation</div>
+          </div>
+          <div style="display:flex;gap:1rem;font-size:0.75rem;">
+            <span style="display:flex;align-items:center;gap:0.4rem;"><span style="width:10px;height:10px;border-radius:2px;background:#60a5fa;display:inline-block;"></span>Consumed</span>
+            <span style="display:flex;align-items:center;gap:0.4rem;"><span style="width:10px;height:10px;border-radius:2px;background:#fbbf24;display:inline-block;"></span>Solar</span>
+          </div>
+        </div>
+        <canvas id="energyChart" style="max-height:240px;"></canvas>
+
+        <!-- Energy Stats -->
+        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.07);display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;text-align:center;">
+          <div>
+            <div style="font-size:1.1rem;font-weight:800;color:#60a5fa;font-family:'Outfit',sans-serif;">284</div>
+            <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">kWh Used</div>
+          </div>
+          <div>
+            <div style="font-size:1.1rem;font-weight:800;color:#fbbf24;font-family:'Outfit',sans-serif;">128</div>
+            <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">kWh Solar</div>
+          </div>
+          <div>
+            <div style="font-size:1.1rem;font-weight:800;color:#4ade80;font-family:'Outfit',sans-serif;">45%</div>
+            <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">Renewable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row 2: Water + Waste -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+
+      <!-- Water Usage Chart -->
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+          <div>
+            <h3 style="font-weight:700;font-size:1rem;">🌊 Water Usage</h3>
+            <div style="color:#6b7280;font-size:0.75rem;margin-top:0.25rem;">Daily water consumption (liters)</div>
+          </div>
+          <span style="background:rgba(20,184,166,0.1);color:#2dd4bf;font-size:0.75rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:50px;">↓ 22% this month</span>
+        </div>
+        <canvas id="waterChart" style="max-height:220px;"></canvas>
+
+        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.07);">
+          <div style="font-size:0.8rem;font-weight:600;color:#9ca3af;margin-bottom:0.875rem;">Usage Categories</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+            <div style="background:rgba(20,184,166,0.08);border-radius:0.75rem;padding:0.875rem;text-align:center;">
+              <div style="font-size:1.1rem;font-weight:700;color:#2dd4bf;">48%</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">🚿 Shower/Bath</div>
+            </div>
+            <div style="background:rgba(20,184,166,0.08);border-radius:0.75rem;padding:0.875rem;text-align:center;">
+              <div style="font-size:1.1rem;font-weight:700;color:#2dd4bf;">22%</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">🍽️ Kitchen</div>
+            </div>
+            <div style="background:rgba(20,184,166,0.08);border-radius:0.75rem;padding:0.875rem;text-align:center;">
+              <div style="font-size:1.1rem;font-weight:700;color:#2dd4bf;">18%</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">🚻 Toilet</div>
+            </div>
+            <div style="background:rgba(20,184,166,0.08);border-radius:0.75rem;padding:0.875rem;text-align:center;">
+              <div style="font-size:1.1rem;font-weight:700;color:#2dd4bf;">12%</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">🌱 Garden</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Waste Management Chart -->
+      <div class="chart-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+          <div>
+            <h3 style="font-weight:700;font-size:1rem;">🗑️ Waste Management</h3>
+            <div style="color:#6b7280;font-size:0.75rem;margin-top:0.25rem;">Weekly waste distribution by type</div>
+          </div>
+          <span style="background:rgba(251,191,36,0.1);color:#fbbf24;font-size:0.75rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:50px;">78% Recycled</span>
+        </div>
+        <canvas id="wasteChart" style="max-height:220px;"></canvas>
+
+        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.07);">
+          <div style="font-size:0.8rem;font-weight:600;color:#9ca3af;margin-bottom:0.875rem;">Waste Categories This Week</div>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:0.6rem;">
+                <div style="width:10px;height:10px;border-radius:2px;background:#4ade80;"></div>
+                <span style="font-size:0.8rem;color:#9ca3af;">♻️ Recycled</span>
+              </div>
+              <span style="font-size:0.8rem;color:#4ade80;font-weight:600;">14.4 kg (78%)</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:0.6rem;">
+                <div style="width:10px;height:10px;border-radius:2px;background:#fbbf24;"></div>
+                <span style="font-size:0.8rem;color:#9ca3af;">🌱 Composted</span>
+              </div>
+              <span style="font-size:0.8rem;color:#fbbf24;font-weight:600;">2.2 kg (12%)</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:0.6rem;">
+                <div style="width:10px;height:10px;border-radius:2px;background:#f87171;"></div>
+                <span style="font-size:0.8rem;color:#9ca3af;">🗑️ Landfill</span>
+              </div>
+              <span style="font-size:0.8rem;color:#f87171;font-weight:600;">1.8 kg (10%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row: AI Insights + Leaderboard -->
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:1.5rem;">
+
+      <!-- AI Insights -->
+      <div class="chart-card">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🤖 AI-Generated Insights</h3>
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+
+          <div style="display:flex;gap:1rem;padding:1.125rem;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.15);border-radius:1rem;">
+            <div style="font-size:1.5rem;flex-shrink:0;">🎯</div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;color:#4ade80;margin-bottom:0.4rem;">Great Progress on Transport!</div>
+              <div style="font-size:0.8rem;color:#9ca3af;line-height:1.6;">Your transportation emissions dropped 28% this month. Continued use of public transit and cycling is making a significant impact. At this rate, you'll hit your annual target 2 months early!</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;padding:1.125rem;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);border-radius:1rem;">
+            <div style="font-size:1.5rem;flex-shrink:0;">💡</div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;color:#60a5fa;margin-bottom:0.4rem;">Energy Optimization Opportunity</div>
+              <div style="font-size:0.8rem;color:#9ca3af;line-height:1.6;">Your energy use peaks between 6–9 PM. Shifting high-consumption appliances (dishwasher, laundry) to off-peak hours could save 35 kWh/month and reduce your bill by $18.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;padding:1.125rem;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.15);border-radius:1rem;">
+            <div style="font-size:1.5rem;flex-shrink:0;">🌊</div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;color:#fbbf24;margin-bottom:0.4rem;">Water Usage Trend Alert</div>
+              <div style="font-size:0.8rem;color:#9ca3af;line-height:1.6;">Your shower usage increased 12% this week. A 5-minute shorter shower saves 40L per day — that's 1,200L/month! Consider a timer to track shower length.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:1rem;padding:1.125rem;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.15);border-radius:1rem;">
+            <div style="font-size:1.5rem;flex-shrink:0;">♻️</div>
+            <div>
+              <div style="font-weight:600;font-size:0.875rem;color:#c084fc;margin-bottom:0.4rem;">Waste Champion Status!</div>
+              <div style="font-size:0.8rem;color:#9ca3af;line-height:1.6;">78% recycling rate puts you in the top 8% of users. Starting composting could push this to 92% and reduce your landfill waste to near zero. Check our guide for getting started.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Community Leaderboard -->
+      <div class="chart-card">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🏆 Community Leaderboard</h3>
+
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="display:flex;align-items:center;gap:0.875rem;padding:0.875rem;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);border-radius:0.875rem;">
+            <div style="font-size:1.25rem;">🥇</div>
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#d97706,#fbbf24);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.8rem;">SM</div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem;font-weight:600;">Sarah M.</div>
+              <div style="font-size:0.7rem;color:#6b7280;">Score: 96</div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:#fbbf24;">96</div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:0.875rem;padding:0.875rem;background:rgba(156,163,175,0.05);border:1px solid rgba(156,163,175,0.15);border-radius:0.875rem;">
+            <div style="font-size:1.25rem;">🥈</div>
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#6b7280,#9ca3af);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.8rem;">JR</div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem;font-weight:600;">James R.</div>
+              <div style="font-size:0.7rem;color:#6b7280;">Score: 93</div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:#9ca3af;">93</div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:0.875rem;padding:0.875rem;background:rgba(180,83,9,0.08);border:1px solid rgba(180,83,9,0.15);border-radius:0.875rem;">
+            <div style="font-size:1.25rem;">🥉</div>
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#92400e,#d97706);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.8rem;">AK</div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem;font-weight:600;">Aisha K.</div>
+              <div style="font-size:0.7rem;color:#6b7280;">Score: 91</div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:#d97706;">91</div>
+          </div>
+
+          <!-- You -->
+          <div style="display:flex;align-items:center;gap:0.875rem;padding:0.875rem;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:0.875rem;">
+            <div style="font-size:1rem;width:22px;text-align:center;font-weight:700;color:#4ade80;">#7</div>
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.8rem;">AJ</div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem;font-weight:600;color:#4ade80;">You (Alex J.)</div>
+              <div style="font-size:0.7rem;color:#6b7280;">Score: 87</div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:#4ade80;">87</div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:0.875rem;padding:0.875rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:0.875rem;">
+            <div style="font-size:1rem;width:22px;text-align:center;font-weight:700;color:#6b7280;">#8</div>
+            <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#374151,#6b7280);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:0.8rem;">TC</div>
+            <div style="flex:1;">
+              <div style="font-size:0.85rem;font-weight:600;">Tom C.</div>
+              <div style="font-size:0.7rem;color:#6b7280;">Score: 84</div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:700;color:#6b7280;">84</div>
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem;padding:0.875rem;background:rgba(34,197,94,0.06);border-radius:0.75rem;text-align:center;">
+          <div style="font-size:0.75rem;color:#6b7280;margin-bottom:0.4rem;">To reach #6, you need</div>
+          <div style="font-size:1rem;font-weight:700;color:#4ade80;">+3 points</div>
+          <div style="font-size:0.7rem;color:#4b5563;margin-top:0.25rem;">Complete 2 more eco actions today</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<style>
+.period-btn {
+  padding: 0.35rem 0.875rem;
+  font-size: 0.78rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  background: transparent;
+  color: #6b7280;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.period-btn:hover { color: #4ade80; }
+.active-period {
+  background: rgba(34,197,94,0.15) !important;
+  color: #4ade80 !important;
+  font-weight: 600 !important;
+}
+</style>
+
+<script>
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+function downloadPDF() {
+  // In production, this hits the real backend endpoint:
+  // window.location.href = 'http://localhost:5000/api/analytics/export/pdf?year=2025&month=6';
+  alert('Downloading PDF Report... (Connected to backend endpoint /api/analytics/export/pdf)');
+}
+
+function setPeriod(p) {
+  ['week','month','year'].forEach(id => {
+    document.getElementById('btn-'+id).classList.remove('active-period');
+  });
+  document.getElementById('btn-'+p).classList.add('active-period');
+  updateCharts(p);
+}
+
+const chartDefaults = {
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: 'rgba(15,26,18,0.95)',
+      borderColor: 'rgba(34,197,94,0.3)',
+      borderWidth: 1,
+      titleColor: '#4ade80',
+      bodyColor: '#9ca3af',
+    }
+  },
+  scales: {
+    x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#6b7280', font: { size: 10 } } },
+    y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#6b7280', font: { size: 10 } } }
+  },
+  responsive: true,
+  maintainAspectRatio: true,
+};
+
+// Carbon Chart
+const carbonCtx = document.getElementById('carbonChart').getContext('2d');
+const carbonChart = new Chart(carbonCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    datasets: [
+      {
+        label: 'Actual CO₂ (kg)',
+        data: [28, 32, 25, 30, 22, 18, 21],
+        backgroundColor: 'rgba(34,197,94,0.5)',
+        borderColor: '#22c55e',
+        borderWidth: 1.5,
+        borderRadius: 6,
+      },
+      {
+        label: 'Target (kg)',
+        data: [35, 35, 35, 35, 35, 35, 35],
+        type: 'line',
+        borderColor: 'rgba(59,130,246,0.6)',
+        borderWidth: 2,
+        borderDash: [5, 5],
+        pointRadius: 0,
+        fill: false,
+      }
+    ]
+  },
+  options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: true, labels: { color: '#6b7280', font: { size: 11 } } } } }
+});
+
+// Energy Chart
+const energyCtx = document.getElementById('energyChart').getContext('2d');
+const energyChart = new Chart(energyCtx, {
+  type: 'line',
+  data: {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    datasets: [
+      {
+        label: 'Consumed (kWh)',
+        data: [12.4, 11.8, 13.2, 10.9, 14.1, 8.6, 9.2],
+        borderColor: '#60a5fa',
+        backgroundColor: 'rgba(59,130,246,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        fill: true,
+        tension: 0.4,
+      },
+      {
+        label: 'Solar Gen (kWh)',
+        data: [4.2, 5.1, 3.8, 6.2, 5.5, 7.1, 6.8],
+        borderColor: '#fbbf24',
+        backgroundColor: 'rgba(251,191,36,0.08)',
+        borderWidth: 2.5,
+        pointRadius: 4,
+        fill: true,
+        tension: 0.4,
+      }
+    ]
+  },
+  options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: true, labels: { color: '#6b7280', font: { size: 11 } } } } }
+});
+
+// Water Chart
+const waterCtx = document.getElementById('waterChart').getContext('2d');
+const waterChart = new Chart(waterCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    datasets: [{
+      label: 'Water (L)',
+      data: [145, 132, 158, 121, 148, 110, 128],
+      backgroundColor: 'rgba(20,184,166,0.4)',
+      borderColor: '#2dd4bf',
+      borderWidth: 1.5,
+      borderRadius: 6,
+    }]
+  },
+  options: { ...chartDefaults }
+});
+
+// Waste Chart (Doughnut)
+const wasteCtx = document.getElementById('wasteChart').getContext('2d');
+const wasteChart = new Chart(wasteCtx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Recycled', 'Composted', 'Landfill'],
+    datasets: [{
+      data: [78, 12, 10],
+      backgroundColor: [
+        'rgba(34,197,94,0.7)',
+        'rgba(251,191,36,0.7)',
+        'rgba(239,68,68,0.5)',
+      ],
+      borderColor: ['#22c55e', '#fbbf24', '#ef4444'],
+      borderWidth: 2,
+      hoverOffset: 8,
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    cutout: '70%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: '#6b7280', font: { size: 11 }, padding: 16 }
+      },
+      tooltip: {
+        backgroundColor: 'rgba(15,26,18,0.95)',
+        borderColor: 'rgba(34,197,94,0.3)',
+        borderWidth: 1,
+        titleColor: '#4ade80',
+        bodyColor: '#9ca3af',
+        callbacks: { label: ctx => ` ${ctx.parsed}%` }
+      }
+    }
+  }
+});
+
+function updateCharts(period) {
+  const data = {
+    week: {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      carbon: [28, 32, 25, 30, 22, 18, 21],
+      energy: [12.4, 11.8, 13.2, 10.9, 14.1, 8.6, 9.2],
+      water: [145, 132, 158, 121, 148, 110, 128],
+    },
+    month: {
+      labels: ['W1', 'W2', 'W3', 'W4'],
+      carbon: [210, 185, 175, 160],
+      energy: [88, 76, 68, 72],
+      water: [980, 920, 870, 840],
+    },
+    year: {
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      carbon: [380, 350, 340, 310, 290, 275, 260, 240, 230, 218, 210, 205],
+      energy: [420, 390, 360, 320, 290, 270, 255, 268, 280, 295, 310, 284],
+      water: [5200, 4900, 4600, 4400, 4300, 4200, 4150, 4180, 4220, 4250, 4240, 4180],
+    }
+  };
+
+  const d = data[period];
+  carbonChart.data.labels = d.labels;
+  carbonChart.data.datasets[0].data = d.carbon;
+  carbonChart.update();
+
+  energyChart.data.labels = d.labels;
+  energyChart.data.datasets[0].data = d.energy;
+  energyChart.update();
+
+  waterChart.data.labels = d.labels;
+  waterChart.data.datasets[0].data = d.water;
+  waterChart.update();
+}
+
+// Responsive KPI grid
+function adjustKPI() {
+  const grid = document.getElementById('analyticsKPI');
+  if (!grid) return;
+  if (window.innerWidth < 900) grid.style.gridTemplateColumns = 'repeat(2,1fr)';
+  else grid.style.gridTemplateColumns = 'repeat(4,1fr)';
+  if (window.innerWidth < 560) grid.style.gridTemplateColumns = 'repeat(1,1fr)';
+}
+window.addEventListener('resize', adjustKPI);
+adjustKPI();
+</script>
+</body>
+</html>

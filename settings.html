@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoMind AI — Settings</title>
+  <meta name="description" content="Manage your EcoMind AI profile, notification preferences, theme settings, and account details."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body style="display:flex;min-height:100vh;background:var(--dark-900);">
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div style="padding:1.5rem 1.25rem 1rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;font-size:1.25rem;">🌿 EcoMind AI</a>
+    <div style="font-size:0.7rem;color:#4b5563;margin-top:0.3rem;">SUSTAINABILITY PLATFORM</div>
+  </div>
+  <div style="padding:1.25rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <div style="display:flex;align-items:center;gap:0.875rem;">
+      <div id="sidebarAvatar" style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;">AJ</div>
+      <div>
+        <div id="sidebarName" style="font-weight:600;font-size:0.9rem;color:#e5e7eb;">Alex Johnson</div>
+        <div style="font-size:0.75rem;color:#4b5563;">Eco Champion 🏆</div>
+      </div>
+    </div>
+  </div>
+  <nav style="flex:1;padding:0.75rem 0;">
+    <a href="dashboard.html" class="sidebar-item"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    <a href="chat.html" class="sidebar-item"><span class="sidebar-item-icon">💬</span> AI Chat</a>
+    <a href="analytics.html" class="sidebar-item"><span class="sidebar-item-icon">📈</span> Analytics</a>
+    <a href="#" class="sidebar-item"><span class="sidebar-item-icon">🌍</span> Offset Market</a>
+    <a href="settings.html" class="sidebar-item active"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+  </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-with-sidebar" style="flex:1;padding:0;">
+
+  <!-- Top Bar -->
+  <div style="background:rgba(15,26,18,0.8);border-bottom:1px solid rgba(34,197,94,0.1);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);">
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div>
+        <h1 style="font-family:'Outfit',sans-serif;font-size:1.25rem;font-weight:700;">Settings ⚙️</h1>
+        <div style="font-size:0.75rem;color:#6b7280;">Manage your profile and preferences</div>
+      </div>
+    </div>
+    <button onclick="saveAllSettings()" class="btn-primary" style="padding:0.5rem 1.25rem;font-size:0.85rem;">
+      <span>💾 Save Changes</span>
+    </button>
+  </div>
+
+  <div style="padding:2rem;max-width:960px;">
+
+    <!-- Settings Tabs -->
+    <div style="display:flex;gap:0.25rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:0.875rem;padding:0.35rem;margin-bottom:2rem;overflow-x:auto;">
+      <button class="settings-tab active-tab" id="tab-profile" onclick="switchTab('profile')">👤 Profile</button>
+      <button class="settings-tab" id="tab-theme" onclick="switchTab('theme')">🎨 Theme</button>
+      <button class="settings-tab" id="tab-notifications" onclick="switchTab('notifications')">🔔 Notifications</button>
+      <button class="settings-tab" id="tab-privacy" onclick="switchTab('privacy')">🔐 Privacy</button>
+      <button class="settings-tab" id="tab-account" onclick="switchTab('account')">💳 Account</button>
+    </div>
+
+    <!-- ══════ PROFILE TAB ══════ -->
+    <div id="panel-profile">
+
+      <!-- Profile Card -->
+      <div class="chart-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">👤 Profile Information</h3>
+
+        <!-- Avatar section -->
+        <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="position:relative;">
+            <div id="profileAvatar" style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:1.75rem;cursor:pointer;border:3px solid rgba(34,197,94,0.3);">AJ</div>
+            <div onclick="changeAvatar()" style="position:absolute;bottom:0;right:0;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.75rem;border:2px solid var(--dark-800);">✏️</div>
+          </div>
+          <div>
+            <div style="font-weight:700;font-size:1.1rem;" id="displayName">Alex Johnson</div>
+            <div style="color:#6b7280;font-size:0.85rem;margin-top:0.25rem;" id="displayEmail">alex.johnson@email.com</div>
+            <div style="margin-top:0.75rem;display:flex;gap:0.5rem;">
+              <span style="background:rgba(34,197,94,0.1);color:#4ade80;font-size:0.7rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:50px;">🏆 Eco Champion</span>
+              <span style="background:rgba(59,130,246,0.1);color:#60a5fa;font-size:0.7rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:50px;">⚡ Member since 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form fields -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">First Name</label>
+            <input type="text" id="firstName" value="Alex" class="input-field" placeholder="First name"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Last Name</label>
+            <input type="text" id="lastName" value="Johnson" class="input-field" placeholder="Last name"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Email Address</label>
+            <input type="email" id="emailField" value="alex.johnson@email.com" class="input-field" placeholder="Your email"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Phone Number</label>
+            <input type="tel" id="phoneField" value="+1 (555) 012-3456" class="input-field" placeholder="Phone number"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Location</label>
+            <input type="text" id="locationField" value="San Francisco, CA" class="input-field" placeholder="Your city"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Website</label>
+            <input type="url" id="websiteField" value="https://alexeco.com" class="input-field" placeholder="Your website"/>
+          </div>
+          <div style="grid-column:1/-1;">
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Bio</label>
+            <textarea id="bioField" class="input-field" rows="3" placeholder="Tell the eco community about yourself..." style="resize:vertical;">Passionate about sustainability and reducing my carbon footprint. Working towards a net-zero lifestyle by 2026. 🌿</textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eco Goals -->
+      <div class="chart-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🎯 Sustainability Goals</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Annual CO₂ Target (kg)</label>
+            <input type="number" value="1500" class="input-field" placeholder="e.g. 1500"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Monthly Energy Budget (kWh)</label>
+            <input type="number" value="250" class="input-field" placeholder="e.g. 250"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Trees to Plant This Year</label>
+            <input type="number" value="50" class="input-field" placeholder="e.g. 50"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Target Eco Score</label>
+            <input type="number" value="95" min="0" max="100" class="input-field" placeholder="e.g. 95"/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════ THEME TAB ══════ -->
+    <div id="panel-theme" style="display:none;">
+
+      <div class="chart-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🎨 Appearance</h3>
+
+        <!-- Theme Mode -->
+        <div style="margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="font-size:0.85rem;font-weight:600;color:#9ca3af;margin-bottom:1rem;">Color Mode</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.875rem;">
+            <div id="theme-dark" onclick="setTheme('dark')" style="background:rgba(10,15,13,0.9);border:2px solid rgba(34,197,94,0.5);border-radius:1rem;padding:1.25rem;cursor:pointer;text-align:center;transition:all 0.2s;">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">🌑</div>
+              <div style="font-size:0.85rem;font-weight:600;color:#4ade80;">Dark Mode</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">Selected</div>
+            </div>
+            <div id="theme-light" onclick="setTheme('light')" style="background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.08);border-radius:1rem;padding:1.25rem;cursor:pointer;text-align:center;transition:all 0.2s;">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">☀️</div>
+              <div style="font-size:0.85rem;font-weight:600;color:#9ca3af;">Light Mode</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">Coming soon</div>
+            </div>
+            <div id="theme-auto" onclick="setTheme('auto')" style="background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.08);border-radius:1rem;padding:1.25rem;cursor:pointer;text-align:center;transition:all 0.2s;">
+              <div style="font-size:1.5rem;margin-bottom:0.5rem;">🌓</div>
+              <div style="font-size:0.85rem;font-weight:600;color:#9ca3af;">Auto</div>
+              <div style="font-size:0.7rem;color:#6b7280;margin-top:0.25rem;">System pref</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accent Color -->
+        <div style="margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,0.07);">
+          <div style="font-size:0.85rem;font-weight:600;color:#9ca3af;margin-bottom:1rem;">Accent Color</div>
+          <div style="display:flex;gap:0.875rem;flex-wrap:wrap;">
+            <div onclick="setAccent('green')" title="Eco Green" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#4ade80);cursor:pointer;border:3px solid rgba(34,197,94,0.5);transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>
+            <div onclick="setAccent('blue')" title="Ocean Blue" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#60a5fa);cursor:pointer;border:3px solid transparent;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>
+            <div onclick="setAccent('teal')" title="Teal" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#2dd4bf);cursor:pointer;border:3px solid transparent;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>
+            <div onclick="setAccent('purple')" title="Purple" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#c084fc);cursor:pointer;border:3px solid transparent;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>
+            <div onclick="setAccent('orange')" title="Sunset" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#d97706,#fbbf24);cursor:pointer;border:3px solid transparent;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>
+            <div onclick="setAccent('pink')" title="Pink" style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#db2777,#f472b6);cursor:pointer;border:3px solid transparent;transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>
+          </div>
+        </div>
+
+        <!-- Interface Options -->
+        <div>
+          <div style="font-size:0.85rem;font-weight:600;color:#9ca3af;margin-bottom:1rem;">Interface Options</div>
+          <div style="display:flex;flex-direction:column;gap:1rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border-radius:0.75rem;">
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Reduced Motion</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Disable animations for accessibility</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="reducedMotion"/><span class="toggle-slider"></span></label>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border-radius:0.75rem;">
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Compact Sidebar</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Show icons only in the sidebar</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="compactSidebar"/><span class="toggle-slider"></span></label>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border-radius:0.75rem;">
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">High Contrast</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Increase contrast for better readability</div>
+              </div>
+              <label class="toggle-switch"><input type="checkbox" id="highContrast"/><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════ NOTIFICATIONS TAB ══════ -->
+    <div id="panel-notifications" style="display:none;">
+
+      <div class="chart-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🔔 Notification Preferences</h3>
+
+        <!-- Master Toggle -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:1.125rem;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:0.875rem;margin-bottom:1.5rem;">
+          <div>
+            <div style="font-size:0.925rem;font-weight:700;color:#4ade80;">Master Notifications</div>
+            <div style="font-size:0.75rem;color:#6b7280;margin-top:0.25rem;">Enable or disable all notifications at once</div>
+          </div>
+          <label class="toggle-switch"><input type="checkbox" id="masterNotif" checked onchange="toggleAllNotifs(this.checked)"/><span class="toggle-slider"></span></label>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.875rem;" id="notifList">
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <span style="font-size:1.25rem;">🌿</span>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Daily Eco Reminders</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Morning tips and eco habit reminders</div>
+              </div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="notif-daily" checked/><span class="toggle-slider"></span></label>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <span style="font-size:1.25rem;">📊</span>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Weekly Progress Report</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Summary of your eco performance</div>
+              </div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="notif-weekly" checked/><span class="toggle-slider"></span></label>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <span style="font-size:1.25rem;">🎯</span>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Goal Achievements</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Badges, milestones, and level-ups</div>
+              </div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="notif-goals" checked/><span class="toggle-slider"></span></label>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <span style="font-size:1.25rem;">⚠️</span>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Usage Alerts</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">When energy/water exceeds your targets</div>
+              </div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="notif-alerts" checked/><span class="toggle-slider"></span></label>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <span style="font-size:1.25rem;">🌍</span>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Community Updates</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Leaderboard changes and community news</div>
+              </div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="notif-community"/><span class="toggle-slider"></span></label>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <span style="font-size:1.25rem;">📧</span>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Product & Marketing Emails</div>
+                <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">New features, tips, and sustainability news</div>
+              </div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" id="notif-marketing"/><span class="toggle-slider"></span></label>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Notification Schedule -->
+      <div class="chart-card">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🕐 Quiet Hours</h3>
+        <p style="color:#6b7280;font-size:0.875rem;margin-bottom:1.25rem;">Don't send notifications during these hours</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">From</label>
+            <input type="time" value="22:00" class="input-field"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">To</label>
+            <input type="time" value="08:00" class="input-field"/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════ PRIVACY TAB ══════ -->
+    <div id="panel-privacy" style="display:none;">
+      <div class="chart-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🔐 Privacy & Data</h3>
+
+        <div style="display:flex;flex-direction:column;gap:0.875rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div>
+              <div style="font-size:0.875rem;font-weight:600;">Public Profile</div>
+              <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Allow others to see your eco profile and score</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div>
+              <div style="font-size:0.875rem;font-weight:600;">Show on Leaderboard</div>
+              <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Appear in the community eco leaderboard</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div>
+              <div style="font-size:0.875rem;font-weight:600;">Share Anonymous Usage Data</div>
+              <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Help improve EcoMind AI with anonymous data</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div>
+              <div style="font-size:0.875rem;font-weight:600;">Two-Factor Authentication</div>
+              <div style="font-size:0.75rem;color:#6b7280;margin-top:0.2rem;">Add extra security to your account</div>
+            </div>
+            <label class="toggle-switch"><input type="checkbox"/><span class="toggle-slider"></span></label>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.07);">
+          <div style="font-size:0.875rem;font-weight:600;margin-bottom:1rem;">Data Management</div>
+          <div style="display:flex;gap:0.875rem;flex-wrap:wrap;">
+            <button class="btn-outline" style="padding:0.6rem 1.25rem;font-size:0.85rem;">⬇ Download My Data</button>
+            <button style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#f87171;padding:0.6rem 1.25rem;font-size:0.85rem;border-radius:0.75rem;cursor:pointer;font-weight:600;transition:all 0.2s;" onmouseover="this.style.background='rgba(239,68,68,0.2)'" onmouseout="this.style.background='rgba(239,68,68,0.1)'">🗑 Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ ACCOUNT TAB ══════ -->
+    <div id="panel-account" style="display:none;">
+
+      <!-- Subscription -->
+      <div style="background:linear-gradient(135deg,rgba(22,163,74,0.12),rgba(37,99,235,0.1));border:1px solid rgba(34,197,94,0.25);border-radius:1.25rem;padding:1.5rem;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#4ade80;margin-bottom:0.5rem;">Current Plan</div>
+            <div style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:800;">Free Forever</div>
+            <div style="color:#6b7280;font-size:0.875rem;margin-top:0.25rem;">Basic sustainability tracking and AI chat</div>
+          </div>
+          <button class="btn-primary" style="padding:0.75rem 1.5rem;font-size:0.9rem;">
+            <span>⭐ Upgrade to Pro</span>
+          </button>
+        </div>
+        <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(34,197,94,0.15);display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;">
+          <div>
+            <div style="font-size:0.75rem;color:#6b7280;">Storage Used</div>
+            <div style="font-weight:700;color:#4ade80;margin-top:0.25rem;">240 MB / 1 GB</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem;color:#6b7280;">AI Queries / Month</div>
+            <div style="font-weight:700;color:#60a5fa;margin-top:0.25rem;">847 / 1,000</div>
+          </div>
+          <div>
+            <div style="font-size:0.75rem;color:#6b7280;">Connected Devices</div>
+            <div style="font-weight:700;color:#2dd4bf;margin-top:0.25rem;">2 / 3</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Change Password -->
+      <div class="chart-card" style="margin-bottom:1.5rem;">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🔑 Change Password</h3>
+        <div style="display:flex;flex-direction:column;gap:1rem;max-width:480px;">
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Current Password</label>
+            <input type="password" class="input-field" placeholder="Enter current password"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">New Password</label>
+            <input type="password" class="input-field" placeholder="At least 8 characters"/>
+          </div>
+          <div>
+            <label style="font-size:0.8rem;font-weight:600;color:#9ca3af;display:block;margin-bottom:0.5rem;">Confirm New Password</label>
+            <input type="password" class="input-field" placeholder="Confirm new password"/>
+          </div>
+          <button class="btn-outline" style="width:fit-content;padding:0.6rem 1.25rem;font-size:0.85rem;">Update Password</button>
+        </div>
+      </div>
+
+      <!-- Connected Apps -->
+      <div class="chart-card">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1.5rem;">🔗 Connected Apps</h3>
+        <div style="display:flex;flex-direction:column;gap:0.875rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <div style="width:38px;height:38px;border-radius:0.75rem;background:#4285f4;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.9rem;">G</div>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Google</div>
+                <div style="font-size:0.7rem;color:#4ade80;">Connected</div>
+              </div>
+            </div>
+            <button style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:0.4rem 0.875rem;border-radius:0.5rem;cursor:pointer;font-size:0.75rem;font-weight:600;">Disconnect</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <div style="width:38px;height:38px;border-radius:0.75rem;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;font-size:1rem;">🔌</div>
+              <div>
+                <div style="font-size:0.875rem;font-weight:600;">Smart Home Hub</div>
+                <div style="font-size:0.7rem;color:#4ade80;">Connected · 2 devices</div>
+              </div>
+            </div>
+            <button style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:0.4rem 0.875rem;border-radius:0.5rem;cursor:pointer;font-size:0.75rem;font-weight:600;">Disconnect</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.1);border-radius:0.75rem;cursor:pointer;" onmouseover="this.style.background='rgba(34,197,94,0.05)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
+            <div style="display:flex;align-items:center;gap:0.875rem;">
+              <div style="width:38px;height:38px;border-radius:0.75rem;background:rgba(34,197,94,0.1);border:1px dashed rgba(34,197,94,0.3);display:flex;align-items:center;justify-content:center;color:#4ade80;font-size:1.1rem;">+</div>
+              <div style="font-size:0.875rem;color:#6b7280;">Connect a new app or device</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" style="position:fixed;bottom:2rem;right:2rem;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);border-radius:0.875rem;padding:0.875rem 1.25rem;display:none;align-items:center;gap:0.75rem;backdrop-filter:blur(12px);z-index:1000;animation:slide-in-right 0.3s ease;">
+      <span style="font-size:1.1rem;">✅</span>
+      <span style="font-size:0.875rem;font-weight:600;color:#4ade80;">Settings saved successfully!</span>
+    </div>
+
+  </div>
+</main>
+
+<style>
+.settings-tab {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.625rem;
+  cursor: pointer;
+  background: transparent;
+  color: #6b7280;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.settings-tab:hover { color: #4ade80; }
+.active-tab {
+  background: rgba(34,197,94,0.12) !important;
+  color: #4ade80 !important;
+  font-weight: 600 !important;
+}
+
+input[type="time"] {
+  color-scheme: dark;
+}
+</style>
+
+<script>
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+function switchTab(tab) {
+  ['profile','theme','notifications','privacy','account'].forEach(t => {
+    document.getElementById('panel-'+t).style.display = 'none';
+    document.getElementById('tab-'+t).classList.remove('active-tab');
+  });
+  document.getElementById('panel-'+tab).style.display = 'block';
+  document.getElementById('tab-'+tab).classList.add('active-tab');
+}
+
+function setTheme(theme) {
+  ['dark','light','auto'].forEach(t => {
+    const el = document.getElementById('theme-'+t);
+    el.style.border = '2px solid rgba(255,255,255,0.08)';
+    el.querySelector('div:last-child').textContent = t.charAt(0).toUpperCase() + t.slice(1) + ' Mode';
+    el.querySelector('div:last-child').style.color = '#9ca3af';
+    el.querySelectorAll('div')[1].style.color = '#9ca3af';
+  });
+  const selected = document.getElementById('theme-'+theme);
+  selected.style.border = '2px solid rgba(34,197,94,0.5)';
+  const label = selected.querySelector('div:last-child');
+  label.textContent = 'Selected';
+  label.style.color = '#4ade80';
+  selected.querySelectorAll('div')[1].style.color = '#4ade80';
+}
+
+function setAccent(color) {
+  // Visual feedback only
+  showToast(`Accent color set to ${color}!`);
+}
+
+function toggleAllNotifs(checked) {
+  document.querySelectorAll('#notifList input[type="checkbox"]').forEach(cb => {
+    cb.checked = checked;
+  });
+}
+
+function changeAvatar() {
+  const colors = [
+    'linear-gradient(135deg,#16a34a,#2563eb)',
+    'linear-gradient(135deg,#7c3aed,#2dd4bf)',
+    'linear-gradient(135deg,#d97706,#ef4444)',
+    'linear-gradient(135deg,#0d9488,#4ade80)',
+    'linear-gradient(135deg,#db2777,#f97316)',
+  ];
+  const current = document.getElementById('profileAvatar').style.background;
+  const idx = colors.findIndex(c => c === current);
+  const next = colors[(idx + 1) % colors.length];
+  document.getElementById('profileAvatar').style.background = next;
+  document.getElementById('sidebarAvatar').style.background = next;
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.querySelector('span:last-child').textContent = msg || 'Settings saved successfully!';
+  toast.style.display = 'flex';
+  setTimeout(() => { toast.style.display = 'none'; }, 3000);
+}
+
+function saveAllSettings() {
+  const firstName = document.getElementById('firstName')?.value || 'Alex';
+  const lastName = document.getElementById('lastName')?.value || 'Johnson';
+  const fullName = `${firstName} ${lastName}`;
+  const email = document.getElementById('emailField')?.value || '';
+
+  // Update sidebar + display name
+  document.getElementById('displayName').textContent = fullName;
+  document.getElementById('sidebarName').textContent = fullName;
+  document.getElementById('displayEmail').textContent = email;
+
+  const initials = (firstName[0] || '') + (lastName[0] || '');
+  document.getElementById('profileAvatar').textContent = initials;
+  document.getElementById('sidebarAvatar').textContent = initials;
+
+  showToast('All settings saved! ✅');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoMind AI — Chat with Your Sustainability AI</title>
+  <meta name="description" content="Get personalized sustainability advice, eco-tips, and carbon reduction strategies from EcoMind AI chatbot."/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body style="display:flex;min-height:100vh;background:var(--dark-900);">
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div style="padding:1.5rem 1.25rem 1rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <a href="index.html" class="nav-logo" style="text-decoration:none;font-size:1.25rem;">🌿 EcoMind AI</a>
+    <div style="font-size:0.7rem;color:#4b5563;margin-top:0.3rem;letter-spacing:0.08em;">SUSTAINABILITY PLATFORM</div>
+  </div>
+
+  <div style="padding:1.25rem;border-bottom:1px solid rgba(34,197,94,0.1);">
+    <div style="display:flex;align-items:center;gap:0.875rem;">
+      <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:1rem;">AJ</div>
+      <div>
+        <div style="font-weight:600;font-size:0.9rem;color:#e5e7eb;">Alex Johnson</div>
+        <div style="font-size:0.75rem;color:#4b5563;">Eco Champion 🏆</div>
+      </div>
+    </div>
+  </div>
+
+  <nav style="flex:1;padding:0.75rem 0;overflow-y:auto;">
+    <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#374151;padding:0 1.25rem;margin-bottom:0.5rem;">Navigation</div>
+    <a href="dashboard.html" class="sidebar-item"><span class="sidebar-item-icon">📊</span> Dashboard</a>
+    <a href="chat.html" class="sidebar-item active"><span class="sidebar-item-icon">💬</span> AI Chat</a>
+    <a href="analytics.html" class="sidebar-item"><span class="sidebar-item-icon">📈</span> Analytics</a>
+    <a href="#" class="sidebar-item"><span class="sidebar-item-icon">🌍</span> Offset Market</a>
+    <a href="settings.html" class="sidebar-item"><span class="sidebar-item-icon">⚙️</span> Settings</a>
+
+    <div style="font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#374151;padding:0 1.25rem;margin:1rem 0 0.5rem;">Recent Chats</div>
+    <div class="sidebar-item" style="cursor:pointer;">
+      <span class="sidebar-item-icon" style="font-size:0.85rem;">💬</span>
+      <span style="font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Carbon footprint tips</span>
+    </div>
+    <div class="sidebar-item" style="cursor:pointer;">
+      <span class="sidebar-item-icon" style="font-size:0.85rem;">💬</span>
+      <span style="font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Solar panel advice</span>
+    </div>
+    <div class="sidebar-item" style="cursor:pointer;">
+      <span class="sidebar-item-icon" style="font-size:0.85rem;">💬</span>
+      <span style="font-size:0.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Sustainable diet plan</span>
+    </div>
+  </nav>
+
+  <div style="margin:0.75rem;padding:1rem;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.15);border-radius:1rem;">
+    <button class="btn-primary" style="width:100%;padding:0.6rem;font-size:0.85rem;" onclick="clearChat()">
+      <span>✨ New Conversation</span>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN CHAT AREA -->
+<main class="main-with-sidebar" style="flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;">
+
+  <!-- Chat Header -->
+  <div style="background:rgba(15,26,18,0.8);border-bottom:1px solid rgba(34,197,94,0.1);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;backdrop-filter:blur(12px);">
+    <div style="display:flex;align-items:center;gap:0.875rem;">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;">🤖</div>
+      <div>
+        <div style="font-weight:700;font-size:1rem;">EcoMind AI</div>
+        <div style="display:flex;align-items:center;gap:0.4rem;margin-top:0.15rem;">
+          <div style="width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse-dot 2s infinite;"></div>
+          <span style="font-size:0.75rem;color:#4ade80;">Online · Sustainability Expert</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:0.75rem;">
+      <button onclick="clearChat()" title="Clear chat" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:0.625rem;padding:0.5rem 0.875rem;color:#9ca3af;cursor:pointer;font-size:0.8rem;transition:all 0.2s;" onmouseover="this.style.color='#4ade80'" onmouseout="this.style.color='#9ca3af'">🗑 Clear</button>
+      <a href="dashboard.html" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:0.625rem;padding:0.5rem 0.875rem;color:#9ca3af;cursor:pointer;font-size:0.8rem;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.color='#4ade80'" onmouseout="this.style.color='#9ca3af'">📊 Dashboard</a>
+    </div>
+  </div>
+
+  <!-- Messages Area -->
+  <div id="chatMessages" style="flex:1;overflow-y:auto;padding:1.5rem;display:flex;flex-direction:column;gap:1.25rem;">
+
+    <!-- Welcome Message -->
+    <div style="text-align:center;padding:2rem 1rem;">
+      <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem;">🤖</div>
+      <h2 style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;">Hi, I'm <span class="gradient-text">EcoMind AI</span></h2>
+      <p style="color:#6b7280;font-size:0.9rem;max-width:420px;margin:0 auto;line-height:1.6;">
+        Your personal sustainability intelligence. Ask me anything about reducing your carbon footprint, eco-friendly lifestyle, renewable energy, or climate science.
+      </p>
+    </div>
+
+    <!-- Suggestion chips -->
+    <div id="suggestionChips" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;padding:0 0.5rem;">
+      <button class="suggestion-chip" onclick="sendSuggestion('How can I reduce my carbon footprint at home?')">🏠 Reduce home emissions</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('What are the best sustainable diet choices?')">🥗 Sustainable diet</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('How does solar energy work and is it worth it?')">☀️ Solar energy</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('What is carbon offsetting and how does it work?')">🌳 Carbon offsetting</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('Tips for eco-friendly travel and transportation')">✈️ Eco travel tips</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('How to make my business more sustainable?')">🏢 Business sustainability</button>
+    </div>
+
+    <!-- Initial AI message -->
+    <div style="display:flex;align-items:flex-end;gap:0.875rem;">
+      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">🤖</div>
+      <div>
+        <div class="chat-bubble-ai">
+          Hello! 👋 I'm EcoMind AI, your dedicated sustainability assistant. I'm here to help you make greener choices, understand your environmental impact, and guide you toward a more sustainable lifestyle.<br/><br/>
+          Whether you want to reduce your carbon footprint, learn about renewable energy, or find eco-friendly alternatives — I've got you covered. What's on your mind today? 🌿
+        </div>
+        <div style="font-size:0.7rem;color:#4b5563;margin-top:0.4rem;margin-left:0.5rem;">EcoMind AI · Just now</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Typing Indicator (hidden by default) -->
+  <div id="typingIndicator" style="display:none;padding:0 1.5rem 0.5rem;">
+    <div style="display:flex;align-items:flex-end;gap:0.875rem;">
+      <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">🤖</div>
+      <div class="chat-bubble-ai" style="display:flex;gap:4px;align-items:center;padding:0.75rem 1rem;">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Area -->
+  <div style="padding:1rem 1.5rem;background:rgba(15,26,18,0.8);border-top:1px solid rgba(34,197,94,0.1);flex-shrink:0;backdrop-filter:blur(12px);">
+    <div style="max-width:900px;margin:0 auto;">
+      <div style="display:flex;gap:0.75rem;align-items:flex-end;">
+        <div style="flex:1;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:1rem;padding:0.875rem 1.125rem;display:flex;align-items:flex-end;gap:0.75rem;transition:border-color 0.2s;" id="inputWrapper">
+          <textarea id="messageInput"
+            placeholder="Ask anything about sustainability, eco-tips, carbon footprint..."
+            style="flex:1;background:none;border:none;outline:none;color:var(--text-primary);font-size:0.9rem;resize:none;font-family:'Inter',sans-serif;line-height:1.5;max-height:120px;overflow-y:auto;"
+            rows="1"
+            onkeydown="handleKeyDown(event)"
+            oninput="autoResize(this)"
+            onfocus="document.getElementById('inputWrapper').style.borderColor='rgba(34,197,94,0.4)'"
+            onblur="document.getElementById('inputWrapper').style.borderColor='rgba(255,255,255,0.1)'"
+          ></textarea>
+          <div style="display:flex;gap:0.5rem;flex-shrink:0;">
+            <button title="Attach file" style="background:none;border:none;cursor:pointer;color:#6b7280;font-size:1rem;padding:0.2rem;transition:color 0.2s;" onmouseover="this.style.color='#4ade80'" onmouseout="this.style.color='#6b7280'">📎</button>
+          </div>
+        </div>
+        <button id="sendBtn" onclick="sendMessage()"
+          style="background:linear-gradient(135deg,#16a34a,#2563eb);border:none;border-radius:0.875rem;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all 0.2s;font-size:1.1rem;"
+          onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(34,197,94,0.4)'"
+          onmouseout="this.style.transform='';this.style.boxShadow=''">
+          ➤
+        </button>
+      </div>
+      <div style="text-align:center;margin-top:0.75rem;font-size:0.7rem;color:#374151;">
+        EcoMind AI can make mistakes. Consider verifying important information. · <span style="color:#4ade80;">Powered by EcoMind Intelligence</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<style>
+.suggestion-chip {
+  background: rgba(34,197,94,0.08);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 50px;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.suggestion-chip:hover {
+  background: rgba(34,197,94,0.15);
+  color: #4ade80;
+  border-color: rgba(34,197,94,0.35);
+  transform: translateY(-1px);
+}
+</style>
+
+<script>
+// Socket.io Integration
+const socket = io('http://localhost:5000', {
+  auth: { token: localStorage.getItem('token') || 'demo-token' }
+});
+
+socket.on('connect', () => console.log('Socket connected:', socket.id));
+socket.on('agent_typing', (data) => {
+  if (data.isTyping && !document.getElementById('typingIndicator')) {
+    addTypingIndicator();
+  }
+});
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKeyDown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+const ecoResponses = [
+  {
+    triggers: ['home', 'house', 'household'],
+    response: `Great question! Here are the **top ways to reduce your home's carbon footprint:**\n\n🔆 **Energy Efficiency**\n• Switch to LED bulbs — saves ~75% energy vs incandescent\n• Install a smart thermostat to optimize heating/cooling\n• Add insulation to reduce heating/cooling needs\n\n☀️ **Renewable Energy**\n• Consider solar panels — payback period is now just 6-9 years\n• Switch to a renewable energy provider (often no extra cost!)\n\n🌊 **Water & Waste**\n• Fix leaks — a dripping tap wastes 3,000L/year\n• Start composting — diverts 30% of waste from landfills\n\n**Your impact:** An average household can reduce emissions by **40-60%** with these changes. Want me to calculate your specific savings?`
+  },
+  {
+    triggers: ['diet', 'food', 'eat', 'meal', 'plant'],
+    response: `Food accounts for about **26% of global greenhouse gas emissions** — so your diet matters hugely! Here's the eco-impact:\n\n🥩 **High Impact (reduce)**\n• Beef: 27 kg CO₂ per kg — highest of all foods\n• Lamb and dairy also have high footprints\n\n🥗 **Low Impact (choose more)**\n• Vegetables: 10-50x lower emissions than beef\n• Legumes (lentils, beans): protein with tiny footprint\n• Local & seasonal produce reduces transport emissions\n\n**Practical Steps:**\n1. Try "Meatless Monday" — saves ~1.5 kg CO₂/week\n2. Replace beef with chicken — cuts food emissions by 40%\n3. Go fully plant-based — saves up to **1.5 tonnes CO₂/year**\n\nEven small changes compound over time. What's your current diet like? I can give you a personalized plan! 🌱`
+  },
+  {
+    triggers: ['solar', 'energy', 'renewable', 'panel'],
+    response: `Solar energy is one of the best investments for both **your wallet and the planet!** Here's what you need to know:\n\n☀️ **How It Works**\nPhotovoltaic (PV) cells in solar panels convert sunlight → electricity. Modern panels are 20-23% efficient.\n\n💰 **Financial Case**\n• Average system cost: **$15,000-25,000** (before incentives)\n• Federal tax credit: **30%** off in the US (IRA 2022)\n• Payback period: **6-10 years** depending on location\n• Panels last **25-30 years** — 15-20 years of free electricity!\n\n🌍 **Environmental Impact**\n• Offsets **3-4 tonnes CO₂/year** for an average home\n• Pays back its manufacturing carbon in **1-2 years**\n\n**Is it worth it for you?**\nIt depends on: ☀️ sun hours, 🏠 roof orientation, ⚡ electricity rates, and 💳 available incentives.\n\nWant me to estimate the solar potential for your location? 📍`
+  },
+  {
+    triggers: ['offset', 'offsetting', 'carbon credit'],
+    response: `Carbon offsetting is a way to **compensate for emissions you can't yet eliminate.** Here's the complete picture:\n\n**How it works:**\nYou fund projects that reduce/remove CO₂ elsewhere — effectively "canceling out" your emissions.\n\n🌳 **Types of Offset Projects**\n• **Forestry**: Protecting or planting forests (1 tree absorbs ~22kg CO₂/year)\n• **Renewable Energy**: Wind/solar in developing countries\n• **Methane Capture**: From landfills and farms\n• **Direct Air Capture**: High-tech CO₂ removal from air\n\n✅ **Quality Standards to Look For**\n• Verified Carbon Standard (VCS/Verra)\n• Gold Standard\n• American Carbon Registry\n\n⚠️ **Important Caveat**\nOffsets should be a **last resort** — not a license to pollute. Always reduce first, then offset what remains.\n\n💚 **Via EcoMind**: You can purchase verified offsets directly in our Offset Marketplace starting at just **$12/tonne** of CO₂.`
+  },
+  {
+    triggers: ['travel', 'flight', 'transport', 'car', 'commute'],
+    response: `Transportation is the **#1 source of emissions** for most individuals. Here's how to make it greener:\n\n✈️ **Flights** (highest impact)\n• A round-trip flight NYC→London = **1.7 tonnes CO₂**\n• Tip: Offset flights when unavoidable; fly economy (less space/person)\n• Video calls can replace many business trips!\n\n🚗 **Cars**\n• Switch to EV — saves **50-70%** vs gasoline\n• Car-share for occasional use instead of owning\n• Drive efficiently: smooth acceleration, proper tire pressure\n\n🚆 **Better Alternatives (in order)**\n1. 🚶 Walk / cycle — zero emissions, free health bonus\n2. 🚌 Public transit — 5-10x lower than driving alone\n3. 🚂 Train — 6x lower emissions than flying (Europe)\n4. 🚗 Carpool — halves your emissions immediately\n\n**Your commute impact:** Switching from a solo car commute to cycling or transit 3x/week saves **400-600 kg CO₂/year**. 🚴`
+  },
+  {
+    triggers: ['business', 'company', 'corporate', 'office', 'work'],
+    response: `Building a sustainable business is great for **planet, profits, and people!** Here's a comprehensive roadmap:\n\n📊 **Measure First**\n• Calculate your Scope 1, 2 & 3 emissions\n• Use GHG Protocol or ISO 14064 framework\n• Set a baseline before making changes\n\n⚡ **Energy (biggest lever)**\n• Switch to 100% renewable electricity (often same cost)\n• Upgrade HVAC and lighting systems\n• Install motion sensors and smart controls\n\n🏢 **Operations**\n• Remote/hybrid work reduces commuting emissions\n• Video conferencing instead of business travel\n• Sustainable procurement — choose eco suppliers\n\n👥 **Employee Engagement**\n• Green commuting benefits (transit passes, bike allowances)\n• Sustainability challenges and competitions\n• Dedicated sustainability committee\n\n**ROI of Sustainability**\nCompanies with strong ESG scores outperform the market by **2-4% annually** and attract top talent more easily.\n\nWant help creating a sustainability roadmap specific to your industry? 🏭`
+  },
+];
+
+function getAIResponse(userMsg) {
+  const msg = userMsg.toLowerCase();
+  for (const resp of ecoResponses) {
+    if (resp.triggers.some(t => msg.includes(t))) {
+      return resp.response;
+    }
+  }
+  return `Thanks for your question about **"${userMsg}"**! 🌿\n\nAs your sustainability AI, I can help you with:\n\n• 🏠 **Home energy efficiency** and carbon reduction\n• 🥗 **Sustainable diet** choices and food footprint\n• ☀️ **Renewable energy** options (solar, wind, EVs)\n• 🌳 **Carbon offsetting** strategies\n• ✈️ **Eco-friendly travel** and transportation\n• 🏢 **Business sustainability** frameworks\n• 🌊 **Water conservation** and waste reduction\n\nCould you tell me more about what aspect of sustainability you'd like to explore? I'll give you a detailed, personalized response! 🌍`;
+}
+
+function formatMessage(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br/>')
+    .replace(/•/g, '&bull;');
+}
+
+let messageCount = 0;
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;justify-content:flex-end;align-items:flex-end;gap:0.875rem;';
+  div.innerHTML = `
+    <div>
+      <div class="chat-bubble-user">${text}</div>
+      <div style="font-size:0.7rem;color:#4b5563;margin-top:0.4rem;text-align:right;margin-right:0.5rem;">You · Just now</div>
+    </div>
+    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#374151,#6b7280);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">👤</div>
+  `;
+  msgs.appendChild(div);
+  scrollToBottom();
+}
+
+function addAIMessage(text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.style.cssText = 'display:flex;align-items:flex-end;gap:0.875rem;';
+  div.innerHTML = `
+    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;">🤖</div>
+    <div>
+      <div class="chat-bubble-ai">${formatMessage(text)}</div>
+      <div style="font-size:0.7rem;color:#4b5563;margin-top:0.4rem;margin-left:0.5rem;">EcoMind AI · Just now</div>
+    </div>
+  `;
+  msgs.appendChild(div);
+  scrollToBottom();
+}
+
+function scrollToBottom() {
+  const msgs = document.getElementById('chatMessages');
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  document.getElementById('typingIndicator').style.display = 'block';
+  scrollToBottom();
+}
+
+function hideTyping() {
+  document.getElementById('typingIndicator').style.display = 'none';
+}
+
+function hideSuggestions() {
+  const chips = document.getElementById('suggestionChips');
+  if (chips) chips.style.display = 'none';
+}
+
+function sendMessage() {
+  const input = document.getElementById('messageInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  hideSuggestions();
+  addUserMessage(text);
+  input.value = '';
+  input.style.height = 'auto';
+  messageCount++;
+
+  showTyping();
+  const typingDelay = 1000;
+  if (socket.connected) {
+    socket.emit('typing', { isTyping: true });
+  }
+
+  setTimeout(() => {
+    hideTyping();
+    addAIMessage(getAIResponse(text));
+  }, typingDelay);
+}
+
+function sendSuggestion(text) {
+  document.getElementById('messageInput').value = text;
+  sendMessage();
+}
+
+function clearChat() {
+  const msgs = document.getElementById('chatMessages');
+  msgs.innerHTML = `
+    <div style="text-align:center;padding:2rem 1rem;">
+      <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem;">🤖</div>
+      <h2 style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:0.75rem;">New Conversation</h2>
+      <p style="color:#6b7280;font-size:0.9rem;max-width:420px;margin:0 auto;line-height:1.6;">Start a fresh conversation with EcoMind AI. Ask anything about sustainability! 🌿</p>
+    </div>
+    <div id="suggestionChips" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;padding:0 0.5rem;">
+      <button class="suggestion-chip" onclick="sendSuggestion('How can I reduce my carbon footprint at home?')">🏠 Reduce home emissions</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('What are the best sustainable diet choices?')">🥗 Sustainable diet</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('How does solar energy work and is it worth it?')">☀️ Solar energy</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('What is carbon offsetting and how does it work?')">🌳 Carbon offsetting</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('Tips for eco-friendly travel and transportation')">✈️ Eco travel tips</button>
+      <button class="suggestion-chip" onclick="sendSuggestion('How to make my business more sustainable?')">🏢 Business sustainability</button>
+    </div>
+  `;
+  setTimeout(() => {
+    addAIMessage("Hello again! 👋 I'm ready for a new conversation. What sustainability topic would you like to explore today? 🌍");
+  }, 300);
+}
+</script>
+</body>
+</html>
